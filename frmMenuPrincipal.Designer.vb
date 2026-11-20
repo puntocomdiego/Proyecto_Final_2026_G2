@@ -71,6 +71,8 @@ Partial Class frmMenuPrincipal
         VentasToolStripMenuItem = New ToolStripMenuItem()
         CategoriasToolStripMenuItem = New ToolStripMenuItem()
         ConsultaDeVentasToolStripMenuItem = New ToolStripMenuItem()
+        RespaldarYRestaurarToolStripMenuItem = New ToolStripMenuItem()
+        RestaurarToolStripMenuItem = New ToolStripMenuItem()
         ToolStrip = New ToolStrip()
         NewToolStripButton = New ToolStripButton()
         OpenToolStripButton = New ToolStripButton()
@@ -83,8 +85,7 @@ Partial Class frmMenuPrincipal
         StatusStrip = New StatusStrip()
         ToolStripStatusLabel = New ToolStripStatusLabel()
         ToolTip = New ToolTip(components)
-        RespaldarYRestaurarToolStripMenuItem = New ToolStripMenuItem()
-        RestaurarToolStripMenuItem = New ToolStripMenuItem()
+        ofdrestaurar = New OpenFileDialog()
         MenuStrip.SuspendLayout()
         ToolStrip.SuspendLayout()
         StatusStrip.SuspendLayout()
@@ -388,32 +389,44 @@ Partial Class frmMenuPrincipal
         ' ProductosToolStripMenuItem
         ' 
         ProductosToolStripMenuItem.Name = "ProductosToolStripMenuItem"
-        ProductosToolStripMenuItem.Size = New Size(235, 26)
+        ProductosToolStripMenuItem.Size = New Size(224, 26)
         ProductosToolStripMenuItem.Text = "Productos"
         ' 
         ' ClientesToolStripMenuItem
         ' 
         ClientesToolStripMenuItem.Name = "ClientesToolStripMenuItem"
-        ClientesToolStripMenuItem.Size = New Size(235, 26)
+        ClientesToolStripMenuItem.Size = New Size(224, 26)
         ClientesToolStripMenuItem.Text = "Clientes"
         ' 
         ' VentasToolStripMenuItem
         ' 
         VentasToolStripMenuItem.Name = "VentasToolStripMenuItem"
-        VentasToolStripMenuItem.Size = New Size(235, 26)
+        VentasToolStripMenuItem.Size = New Size(224, 26)
         VentasToolStripMenuItem.Text = "Ventas"
         ' 
         ' CategoriasToolStripMenuItem
         ' 
         CategoriasToolStripMenuItem.Name = "CategoriasToolStripMenuItem"
-        CategoriasToolStripMenuItem.Size = New Size(235, 26)
+        CategoriasToolStripMenuItem.Size = New Size(224, 26)
         CategoriasToolStripMenuItem.Text = "Categorias"
         ' 
         ' ConsultaDeVentasToolStripMenuItem
         ' 
         ConsultaDeVentasToolStripMenuItem.Name = "ConsultaDeVentasToolStripMenuItem"
-        ConsultaDeVentasToolStripMenuItem.Size = New Size(235, 26)
+        ConsultaDeVentasToolStripMenuItem.Size = New Size(224, 26)
         ConsultaDeVentasToolStripMenuItem.Text = "Consulta de ventas"
+        ' 
+        ' RespaldarYRestaurarToolStripMenuItem
+        ' 
+        RespaldarYRestaurarToolStripMenuItem.Name = "RespaldarYRestaurarToolStripMenuItem"
+        RespaldarYRestaurarToolStripMenuItem.Size = New Size(224, 26)
+        RespaldarYRestaurarToolStripMenuItem.Text = "Respaldar"
+        ' 
+        ' RestaurarToolStripMenuItem
+        ' 
+        RestaurarToolStripMenuItem.Name = "RestaurarToolStripMenuItem"
+        RestaurarToolStripMenuItem.Size = New Size(224, 26)
+        RestaurarToolStripMenuItem.Text = "Restaurar"
         ' 
         ' ToolStrip
         ' 
@@ -506,17 +519,9 @@ Partial Class frmMenuPrincipal
         ToolStripStatusLabel.Size = New Size(49, 20)
         ToolStripStatusLabel.Text = "Status"
         ' 
-        ' RespaldarYRestaurarToolStripMenuItem
+        ' ofdrestaurar
         ' 
-        RespaldarYRestaurarToolStripMenuItem.Name = "RespaldarYRestaurarToolStripMenuItem"
-        RespaldarYRestaurarToolStripMenuItem.Size = New Size(224, 26)
-        RespaldarYRestaurarToolStripMenuItem.Text = "Respaldar"
-        ' 
-        ' RestaurarToolStripMenuItem
-        ' 
-        RestaurarToolStripMenuItem.Name = "RestaurarToolStripMenuItem"
-        RestaurarToolStripMenuItem.Size = New Size(224, 26)
-        RestaurarToolStripMenuItem.Text = "Restaurar"
+        ofdrestaurar.FileName = "OpenFileDialog"
         ' 
         ' frmMenuPrincipal
         ' 
@@ -602,5 +607,6 @@ Partial Class frmMenuPrincipal
     Friend WithEvents ConsultaDeVentasToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RespaldarYRestaurarToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RestaurarToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ofdrestaurar As OpenFileDialog
 
 End Class

@@ -115,4 +115,48 @@ Public Class frmMenuPrincipal
         f.MdiParent = Me
         f.Show()
     End Sub
+
+    Private Sub RestaurarToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RestaurarToolStripMenuItem.Click
+        Try
+            ofdrestaurar.Filter = "Base de datos Access|*.accdb"
+            ofdrestaurar.InitialDirectory = BaseDeDatos.CarpetaRespaldos()
+            ofdrestaurar.FileName = ""
+            If ofdrestaurar.ShowDialog() <> DialogResult.OK Then Exit Sub
+
+            Dim archivo = ofdrestaurar.FileName
+            If String.Equals(IO.Path.GetFullPath(archivo), IO.Path.GetFullPath(BaseDeDatos.Ruta),
+                         StringComparison.OrdinalIgnoreCase) Then
+                MessageBox.Show("Elegiste la base que está en uso. Seleccioná un archivo de respaldo.",
+                            "Puntocom · Sistema de Gestión", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If Not BaseDeDatos.EsRespaldoValido(archivo) Then
+                MessageBox.Show("El archivo elegido no es un respaldo válido de este programa.",
+                            "Puntocom · Sistema de Gestión", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If MessageBox.Show("Se reemplazarán TODOS los datos actuales por los del respaldo:" & vbCrLf &
+                           archivo & vbCrLf & vbCrLf & "¿Desea continuar?",
+                           "Puntocom · Sistema de Gestión", MessageBoxButtons.YesNo,
+                           MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) = DialogResult.No Then Exit Sub
+
+            Dim copiaSeguridad = BaseDeDatos.Restaurar(archivo)
+
+            For Each hijo As Form In Me.MdiChildren
+                hijo.Close()
+            Next
+
+            Dim mensaje = "La base se restauró correctamente."
+            If copiaSeguridad IsNot Nothing Then
+                mensaje &= vbCrLf & vbCrLf & "Por las dudas, los datos anteriores se guardaron en:" &
+                       vbCrLf & copiaSeguridad
+            End If
+            MessageBox.Show(mensaje, "Puntocom · Sistema de Gestión", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("No se pudo restaurar la base: " & ex.Message,
+                        "Puntocom · Sistema de Gestión", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
 End Class
