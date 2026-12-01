@@ -58,30 +58,45 @@ Public Class frmMenuPrincipal
     End Sub
 
     Private m_ChildFormNumber As Integer
+    Private Function Carga_formulario(ByVal form As Form) As Boolean
+        'Chequeo si ya está abierto.
+        For Each f As Form In Application.OpenForms
+            'Si está abierto devuelvo False (no se puede abrir).
+            If f.Name = form.Name Then
+                form.Select()
+                Return False
+            End If
+        Next
+        'Si se llega a este punto es porque no está abierto.
+        'Abro el formulario.
+        form.MdiParent = Me
+        form.Show()
+        'Indico apertura exitosa.
+        Return True
+    End Function
 
     Private Sub ProductosToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ProductosToolStripMenuItem.Click
-        Dim f As New frmProductos
-        f.MdiParent = Me
-        f.Show()
+
+        Carga_formulario(frmProductos)
 
     End Sub
 
     Private Sub ClientesToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ClientesToolStripMenuItem.Click
-        Dim f As New frmClientes
-        f.MdiParent = Me
-        f.Show()
+        Carga_formulario(frmClientes)
+
+
+
+
     End Sub
 
     Private Sub VentasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles VentasToolStripMenuItem.Click
-        Dim f As New frmVenta
-        f.MdiParent = Me
-        f.Show()
+        Carga_formulario(frmVenta)
+
     End Sub
 
     Private Sub CategoriasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CategoriasToolStripMenuItem.Click
-        Dim f As New frmCategorias
-        f.MdiParent = Me
-        f.Show()
+        Carga_formulario(frmCategorias)
+
     End Sub
 
     Private Sub ConsultaDeVentasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ConsultaDeVentasToolStripMenuItem.Click
@@ -95,6 +110,10 @@ Public Class frmMenuPrincipal
     End Sub
 
     Private Sub RespaldarYRestaurarToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RespaldarYRestaurarToolStripMenuItem.Click
+
+    End Sub
+
+    Private Sub RestaurarToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RestaurarToolStripMenuItem.Click
 
     End Sub
 End Class
