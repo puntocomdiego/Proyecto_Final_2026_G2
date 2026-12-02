@@ -70,7 +70,7 @@ Partial Class frmClientes
         GroupBox2.Controls.Add(txtApellido)
         GroupBox2.Controls.Add(txtNombre)
         GroupBox2.Font = New Font("Segoe UI", 10.2F)
-        GroupBox2.Location = New Point(25, 78)
+        GroupBox2.Location = New Point(12, 72)
         GroupBox2.Name = "GroupBox2"
         GroupBox2.Size = New Size(501, 300)
         GroupBox2.TabIndex = 27
@@ -240,7 +240,7 @@ Partial Class frmClientes
         ' btnCancelar
         ' 
         btnCancelar.Font = New Font("Segoe UI", 10.2F)
-        btnCancelar.Location = New Point(516, 20)
+        btnCancelar.Location = New Point(516, 19)
         btnCancelar.Name = "btnCancelar"
         btnCancelar.Size = New Size(120, 36)
         btnCancelar.TabIndex = 10
@@ -286,15 +286,15 @@ Partial Class frmClientes
         Panel2.ForeColor = SystemColors.ActiveCaption
         Panel2.Location = New Point(0, 56)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(782, 16)
+        Panel2.Size = New Size(782, 10)
         Panel2.TabIndex = 31
         ' 
         ' Panel3
         ' 
         Panel3.BackColor = Color.White
-        Panel3.Controls.Add(btnCerrar)
         Panel3.Controls.Add(btnCancelar)
         Panel3.Controls.Add(btnEliminar)
+        Panel3.Controls.Add(btnCerrar)
         Panel3.Controls.Add(btnNuevo)
         Panel3.Controls.Add(btnModificar)
         Panel3.Controls.Add(btnAgregar)
