@@ -24,7 +24,6 @@ Partial Class frmClientes
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         GroupBox2 = New GroupBox()
-        btnmail = New Button()
         txtDocumento = New MaskedTextBox()
         Label6 = New Label()
         Label5 = New Label()
@@ -37,6 +36,7 @@ Partial Class frmClientes
         txtTelefono = New TextBox()
         txtApellido = New TextBox()
         txtNombre = New TextBox()
+        btnmail = New Button()
         btnNuevo = New Button()
         btnEliminar = New Button()
         btnModificar = New Button()
@@ -72,20 +72,10 @@ Partial Class frmClientes
         GroupBox2.Font = New Font("Segoe UI", 10.2F)
         GroupBox2.Location = New Point(12, 72)
         GroupBox2.Name = "GroupBox2"
-        GroupBox2.Size = New Size(632, 298)
+        GroupBox2.Size = New Size(501, 300)
         GroupBox2.TabIndex = 27
         GroupBox2.TabStop = False
         GroupBox2.Text = "Cliente"
-        ' 
-        ' btnmail
-        ' 
-        btnmail.Font = New Font("Segoe UI", 10.2F)
-        btnmail.Location = New Point(650, 334)
-        btnmail.Name = "btnmail"
-        btnmail.Size = New Size(120, 36)
-        btnmail.TabIndex = 12
-        btnmail.Text = "Ma&iling"
-        btnmail.UseVisualStyleBackColor = True
         ' 
         ' txtDocumento
         ' 
@@ -195,6 +185,16 @@ Partial Class frmClientes
         txtNombre.Name = "txtNombre"
         txtNombre.Size = New Size(265, 30)
         txtNombre.TabIndex = 2
+        ' 
+        ' btnmail
+        ' 
+        btnmail.Font = New Font("Segoe UI", 10.2F)
+        btnmail.Location = New Point(650, 330)
+        btnmail.Name = "btnmail"
+        btnmail.Size = New Size(120, 36)
+        btnmail.TabIndex = 12
+        btnmail.Text = "Ma&iling"
+        btnmail.UseVisualStyleBackColor = True
         ' 
         ' btnNuevo
         ' 
@@ -307,7 +307,7 @@ Partial Class frmClientes
         ' btnCerrar
         ' 
         btnCerrar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        btnCerrar.Location = New Point(650, 20)
+        btnCerrar.Location = New Point(642, 21)
         btnCerrar.Name = "btnCerrar"
         btnCerrar.Size = New Size(120, 36)
         btnCerrar.TabIndex = 12
