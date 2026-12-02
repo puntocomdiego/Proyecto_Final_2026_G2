@@ -137,7 +137,7 @@ Partial Class frmMenuPrincipal
         ' 
         ' frmMenuPrincipal
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(871, 523)
         Controls.Add(MenuStrip)
