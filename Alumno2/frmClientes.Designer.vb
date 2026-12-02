@@ -24,7 +24,6 @@ Partial Class frmClientes
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         GroupBox2 = New GroupBox()
-        btnmail = New Button()
         txtDocumento = New MaskedTextBox()
         Label6 = New Label()
         Label5 = New Label()
@@ -37,6 +36,7 @@ Partial Class frmClientes
         txtTelefono = New TextBox()
         txtApellido = New TextBox()
         txtNombre = New TextBox()
+        btnmail = New Button()
         btnNuevo = New Button()
         btnEliminar = New Button()
         btnModificar = New Button()
@@ -72,20 +72,10 @@ Partial Class frmClientes
         GroupBox2.Font = New Font("Segoe UI", 10.2F)
         GroupBox2.Location = New Point(25, 78)
         GroupBox2.Name = "GroupBox2"
-        GroupBox2.Size = New Size(745, 300)
+        GroupBox2.Size = New Size(501, 300)
         GroupBox2.TabIndex = 27
         GroupBox2.TabStop = False
         GroupBox2.Text = "Cliente"
-        ' 
-        ' btnmail
-        ' 
-        btnmail.Font = New Font("Segoe UI", 10.2F)
-        btnmail.Location = New Point(740, 252)
-        btnmail.Name = "btnmail"
-        btnmail.Size = New Size(120, 36)
-        btnmail.TabIndex = 12
-        btnmail.Text = "Ma&iling"
-        btnmail.UseVisualStyleBackColor = True
         ' 
         ' txtDocumento
         ' 
@@ -196,6 +186,16 @@ Partial Class frmClientes
         txtNombre.Size = New Size(265, 30)
         txtNombre.TabIndex = 2
         ' 
+        ' btnmail
+        ' 
+        btnmail.Font = New Font("Segoe UI", 10.2F)
+        btnmail.Location = New Point(650, 330)
+        btnmail.Name = "btnmail"
+        btnmail.Size = New Size(120, 36)
+        btnmail.TabIndex = 12
+        btnmail.Text = "Ma&iling"
+        btnmail.UseVisualStyleBackColor = True
+        ' 
         ' btnNuevo
         ' 
         btnNuevo.Font = New Font("Segoe UI", 10.2F)
@@ -272,7 +272,6 @@ Partial Class frmClientes
         ' Panel1
         ' 
         Panel1.BackColor = Color.Black
-        Panel1.Controls.Add(btnmail)
         Panel1.Controls.Add(Label7)
         Panel1.Dock = DockStyle.Top
         Panel1.Location = New Point(0, 0)
@@ -308,7 +307,7 @@ Partial Class frmClientes
         ' btnCerrar
         ' 
         btnCerrar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        btnCerrar.Location = New Point(520, 20)
+        btnCerrar.Location = New Point(642, 21)
         btnCerrar.Name = "btnCerrar"
         btnCerrar.Size = New Size(120, 36)
         btnCerrar.TabIndex = 12
@@ -320,6 +319,7 @@ Partial Class frmClientes
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(782, 553)
+        Controls.Add(btnmail)
         Controls.Add(Panel3)
         Controls.Add(Panel2)
         Controls.Add(GroupBox2)
