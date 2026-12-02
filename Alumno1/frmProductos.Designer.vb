@@ -53,6 +53,7 @@ Partial Class frmProductos
         Panel1 = New Panel()
         Label7 = New Label()
         Panel2 = New Panel()
+        btnCategorias = New Button()
         CType(dgvProductos, ComponentModel.ISupportInitialize).BeginInit()
         GroupBox1.SuspendLayout()
         Panel1.SuspendLayout()
@@ -272,9 +273,9 @@ Partial Class frmProductos
         ' 
         btnFin.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         btnFin.Font = New Font("Berlin Sans FB Demi", 12F)
-        btnFin.Location = New Point(647, 510)
+        btnFin.Location = New Point(652, 513)
         btnFin.Name = "btnFin"
-        btnFin.Size = New Size(125, 39)
+        btnFin.Size = New Size(120, 36)
         btnFin.TabIndex = 23
         btnFin.Text = "Cerrar"
         btnFin.UseVisualStyleBackColor = True
@@ -379,12 +380,24 @@ Partial Class frmProductos
         Panel2.Size = New Size(790, 10)
         Panel2.TabIndex = 34
         ' 
+        ' btnCategorias
+        ' 
+        btnCategorias.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        btnCategorias.Font = New Font("Berlin Sans FB Demi", 12F)
+        btnCategorias.Location = New Point(267, 513)
+        btnCategorias.Name = "btnCategorias"
+        btnCategorias.Size = New Size(120, 36)
+        btnCategorias.TabIndex = 32
+        btnCategorias.Text = "Categorias"
+        btnCategorias.UseVisualStyleBackColor = True
+        ' 
         ' frmProductos
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         CancelButton = btnFin
         ClientSize = New Size(784, 561)
+        Controls.Add(btnCategorias)
         Controls.Add(Panel1)
         Controls.Add(rdexcel)
         Controls.Add(rdpdf)
@@ -444,4 +457,5 @@ Partial Class frmProductos
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Label7 As Label
+    Friend WithEvents btnCategorias As Button
 End Class

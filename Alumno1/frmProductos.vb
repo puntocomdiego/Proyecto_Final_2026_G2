@@ -1,4 +1,5 @@
-﻿Imports System.IO
+﻿Imports System.Diagnostics.CodeAnalysis
+Imports System.IO
 'Imports System.Net.Mime.MediaTypeNames
 'Imports System.Reflection.Metadata
 Imports iTextSharp.text
@@ -20,6 +21,7 @@ Public Class frmProductos
         BotonPrimario(Me.btnAgregar)
         BotonSecundario(Me.btnModificar)
         BotonSecundario(Me.btnNuevo)
+        BotonSecundario(Me.btnCategorias)
         BotonSecundario(Me.btnBuscar)
         BotonSecundario(Me.btnLimpiar)
         BotonSecundario(Me.btnexportar)
@@ -364,6 +366,12 @@ Public Class frmProductos
         End If
     End Sub
     Private Sub txtdescripcion_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtDescripcion.KeyPress
+        If e.KeyChar = Chr(8) AndAlso String.IsNullOrWhiteSpace(txtDescripcion.Text) Then
+            e.Handled = True
+            txtCodigo.Focus()
+            Return
+        End If
+
         If InStr("0123456789ZXCVBNMASDFGHJKLQWERTYUIOPzxcvbnmasdfghjklqwertyuiopáíéúóúñÁÉÍÓÚÑ " & Chr(8), e.KeyChar) Then
             e.Handled = False
         Else
@@ -375,6 +383,12 @@ Public Class frmProductos
         End If
     End Sub
     Private Sub txtprecio_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPrecio.KeyPress
+        If e.KeyChar = Chr(8) AndAlso String.IsNullOrWhiteSpace(txtPrecio.Text) Then
+            e.Handled = True
+            txtDescripcion.Focus()
+            Return
+        End If
+
         If InStr("0123456789" & Chr(8), e.KeyChar) Then
             e.Handled = False
         Else
@@ -386,6 +400,12 @@ Public Class frmProductos
         End If
     End Sub
     Private Sub txtStock_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtStock.KeyPress
+        If e.KeyChar = Chr(8) AndAlso String.IsNullOrWhiteSpace(txtStock.Text) Then
+            e.Handled = True
+            txtPrecio.Focus()
+            Return
+        End If
+
         If InStr("0123456789" & Chr(8), e.KeyChar) Then
             e.Handled = False
         Else
@@ -397,6 +417,12 @@ Public Class frmProductos
         End If
     End Sub
     Private Sub txtStockminimo_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtStockminimo.KeyPress
+        If e.KeyChar = Chr(8) AndAlso String.IsNullOrWhiteSpace(txtStockminimo.Text) Then
+            e.Handled = True
+            txtStock.Focus()
+            Return
+        End If
+
         If InStr("0123456789" & Chr(8), e.KeyChar) Then
             e.Handled = False
         Else
@@ -445,23 +471,23 @@ Public Class frmProductos
         End If
 
         If rdpdf.Checked = True Then
-            Using sfd As New SaveFileDialog()
+            Using sfd As New SaveFileDialog
                 sfd.Filter = "Archivo PDF (*.pdf)|*.pdf"
                 sfd.FileName = "ListadoProductos.pdf"
 
-                If sfd.ShowDialog() = DialogResult.OK Then
+                If sfd.ShowDialog = DialogResult.OK Then
                     Try
-                        Dim ruta As String = sfd.FileName
-                        Dim document As New Document(PageSize.A4.Rotate(), 36, 36, 50, 55)
+                        Dim ruta = sfd.FileName
+                        Dim document As New Document(PageSize.A4.Rotate, 36, 36, 50, 55)
 
                         Using fs As New FileStream(ruta, FileMode.Create)
-                            Dim writer As PdfWriter = PdfWriter.GetInstance(document, fs)
-                            writer.PageEvent = New piedepagina()   ' Activa el pie con numeración
-                            document.Open()
+                            Dim writer = PdfWriter.GetInstance(document, fs)
+                            writer.PageEvent = New piedepagina   ' Activa el pie con numeración
+                            document.Open
 
                             ExportarDatosPDF(document)
 
-                            document.Close()
+                            document.Close
                         End Using
 
                         MsgBox("PDF generado correctamente.", MsgBoxStyle.Information)
@@ -473,11 +499,11 @@ Public Class frmProductos
 
             'Guardar como .csv Compatible con Excel
         ElseIf rdexcel.Checked = True Then
-            Using sfd As New SaveFileDialog()
+            Using sfd As New SaveFileDialog
                 sfd.Filter = "Archivo CSV compatible con Excel (*.csv)|*.csv"
                 sfd.FileName = cmbCategorias.Text & ".csv"
 
-                If sfd.ShowDialog() = DialogResult.OK Then
+                If sfd.ShowDialog = DialogResult.OK Then
                     ExportarAExcel(sfd.FileName) ' <-- Ya lee directo de la pantalla
                 End If
             End Using
@@ -683,4 +709,44 @@ Public Class frmProductos
         End If
     End Sub
 
+    Private Sub btnCategorias_Click(sender As Object, e As EventArgs) Handles btnCategorias.Click
+        Dim frmCat As frmCategorias = Nothing
+
+        If Me.MdiParent IsNot Nothing Then
+            For Each hijo As Form In Me.MdiParent.MdiChildren
+                If TypeOf hijo Is frmCategorias Then
+                    frmCat = DirectCast(hijo, frmCategorias)
+                    If frmCat.WindowState = FormWindowState.Minimized Then
+                        frmCat.WindowState = FormWindowState.Normal
+                    End If
+                    Exit For
+                End If
+            Next
+        End If
+
+        If frmCat Is Nothing Then
+            frmCat = New frmCategorias()
+            If Me.MdiParent IsNot Nothing Then
+                frmCat.MdiParent = Me.MdiParent
+            End If
+            frmCat.Show()
+        End If
+
+        ' Quita el manejador previo (si existía) para evitar que CategoriasCerrada se ejecute varias veces
+        RemoveHandler frmCat.FormClosed, AddressOf CategoriasCerrada
+        ' Asocia el evento FormClosed de frmCat al método CategoriasCerrada cuando se cierre la ventana
+        AddHandler frmCat.FormClosed, AddressOf CategoriasCerrada
+
+        Me.Enabled = False
+        frmCat.Activate()
+        frmCat.BringToFront()
+    End Sub
+
+    Private Sub CategoriasCerrada(sender As Object, e As FormClosedEventArgs)
+        ' Vuelve a habilitar frmProductos para que se pueda utilizar nuevamentea cuando se cierra el frm categorias
+        If Not Me.IsDisposed Then
+            Me.Enabled = True
+            Me.Activate()
+        End If
+    End Sub
 End Class
