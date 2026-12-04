@@ -283,6 +283,8 @@ Partial Class frmProductos
         ' chkActivo
         ' 
         chkActivo.AutoSize = True
+        chkActivo.Checked = True
+        chkActivo.CheckState = CheckState.Checked
         chkActivo.Font = New Font("Berlin Sans FB Demi", 12F)
         chkActivo.Location = New Point(420, 478)
         chkActivo.Name = "chkActivo"
