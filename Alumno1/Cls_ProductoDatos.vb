@@ -36,6 +36,17 @@ Public Class Cls_ProductoDatos
             End Using
         End Using
     End Function
+    Public Function EliminarPorId(idProducto As Integer) As Boolean
+        'solución para poder eliminar productos por IdProducto ya que al tener 13 digitos de código no se podía eliminar por código
+        Using cn As New OleDbConnection(cadenaConexion)
+            Dim sql As String = "DELETE FROM Productos WHERE IdProducto = ?"
+            Using cmd As New OleDbCommand(sql, cn)
+                cmd.Parameters.AddWithValue("?", idProducto)
+                cn.Open()
+                Return cmd.ExecuteNonQuery() > 0
+            End Using
+        End Using
+    End Function
     Public Function Modificar(p As Cls_Producto) As Boolean
         Using cn As New OleDbConnection(cadenaConexion)
             Dim sql As String = "UPDATE Productos SET Descripcion = ?, Codigo = ?, Precio = ?, Stock = ?, StockMinimo = ?, IdCategoria = ?, Activo = ? WHERE Codigo = ?"
@@ -55,16 +66,16 @@ Public Class Cls_ProductoDatos
             End Using
         End Using
     End Function
-    Public Function Eliminar(codigo As Integer) As Boolean
-        Using cn As New OleDbConnection(cadenaConexion)
-            Dim sql As String = "DELETE FROM Productos WHERE Codigo = ?"
-            Using cmd As New OleDbCommand(sql, cn)
-                cmd.Parameters.AddWithValue("?", codigo)
-                cn.Open()
-                Return cmd.ExecuteNonQuery() > 0
-            End Using
-        End Using
-    End Function
+    'Public Function Eliminar(codigo As Integer) As Boolean
+    '    Using cn As New OleDbConnection(cadenaConexion)
+    '        Dim sql As String = "DELETE FROM Productos WHERE Codigo = ?"
+    '        Using cmd As New OleDbCommand(sql, cn)
+    '            cmd.Parameters.AddWithValue("?", codigo)
+    '            cn.Open()
+    '            Return cmd.ExecuteNonQuery() > 0
+    '        End Using
+    '    End Using
+    'End Function
     Public Function Buscar(texto As String) As DataTable
         Dim dt As New DataTable()
         Using cn As New OleDbConnection(cadenaConexion)

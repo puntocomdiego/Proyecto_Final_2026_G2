@@ -229,17 +229,20 @@ Public Class frmProductos
     End Sub
 
     Private Sub btnEliminar_Click(sender As Object, e As EventArgs) Handles btnEliminar.Click
-        If txtCodigo.Text.Trim() = "" Then
-            MessageBox.Show("Seleccione o ingrese el código del producto a eliminar.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        If idProductoSeleccionado <= 0 Then
+            MessageBox.Show("Seleccione un producto de la grilla para eliminar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
-        If MessageBox.Show("¿Eliminar el producto seleccionado?", "Confirmar",
-                           MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+
+        If MessageBox.Show("¿Eliminar el producto seleccionado?", "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then
+            Exit Sub
+        End If
+
         Try
-            If datos.Eliminar(txtCodigo.Text.Trim()) Then
+            If datos.EliminarPorId(idProductoSeleccionado) Then
                 MostrarProductos(datos.ListarProductos())
-                Limpiar()
-                MsgBox("Producto eliminado correctamente.", MsgBoxStyle.Information, "Éxito")
+                LimpiarCampos()
+                idProductoSeleccionado = -1
             End If
         Catch ex As Exception
             MessageBox.Show("No se pudo eliminar el producto: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
