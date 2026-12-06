@@ -37,7 +37,6 @@ Public Class Cls_ProductoDatos
         End Using
     End Function
     Public Function EliminarPorId(idProducto As Integer) As Boolean
-        'solución para poder eliminar productos por IdProducto ya que al tener 13 digitos de código no se podía eliminar por código
         Using cn As New OleDbConnection(cadenaConexion)
             Dim sql As String = "DELETE FROM Productos WHERE IdProducto = ?"
             Using cmd As New OleDbCommand(sql, cn)

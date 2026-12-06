@@ -110,11 +110,12 @@ Public Class frmProductos
             p.Stock = Integer.Parse(txtStock.Text)
             p.StockMinimo = Integer.Parse(txtStockminimo.Text)
             p.IdCategoria = Convert.ToInt32(cmbCategorias.SelectedValue)
-            p.Activo = True
+            p.Activo = chkActivo.Checked
 
             If datos.Agregar(p) Then
                 MostrarProductos(datos.ListarProductos())
                 MsgBox("Producto agregado correctamente.", MsgBoxStyle.Information, "Éxito")
+                chkActivo.Visible = False
             End If
         Catch ex As Exception
             MessageBox.Show("No se pudo agregar el producto: " & ex.Message)
@@ -352,6 +353,7 @@ Public Class frmProductos
         txtCodigo.Focus()
         MsgBox("Ingrese los datos del nuevo producto y luego presione el botón 'Agregar'.", MsgBoxStyle.Information, "Nuevo Producto")
         btnAgregar.Enabled = True
+        chkActivo.Visible = True
     End Sub
 
     Private Sub dgvProductos_DataBindingComplete(sender As Object, e As DataGridViewBindingCompleteEventArgs) Handles dgvProductos.DataBindingComplete
@@ -504,7 +506,7 @@ Public Class frmProductos
         ElseIf rdexcel.Checked = True Then
             Using sfd As New SaveFileDialog
                 sfd.Filter = "Archivo CSV compatible con Excel (*.csv)|*.csv"
-                sfd.FileName = cmbCategorias.Text & ".csv"
+                sfd.FileName = cmbCategorias.Text & "ListadoProductos.csv"
 
                 If sfd.ShowDialog = DialogResult.OK Then
                     ExportarAExcel(sfd.FileName) ' <-- Ya lee directo de la pantalla
@@ -513,7 +515,6 @@ Public Class frmProductos
         End If
 
     End Sub
-
     Public Sub ExportarDatosPDF(ByVal document As Document)
         Try
             ' ---- Paleta ----

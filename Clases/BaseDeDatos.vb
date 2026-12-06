@@ -50,39 +50,56 @@ Public Class BaseDeDatos
     End Sub
 
     ' Verifica que el archivo sea una base válida para este programa
+    ' Tablas y columnas que tiene que tener un respaldo (igual que CrearBD.sql)
+    Private Shared ReadOnly EstructuraEsperada As New Dictionary(Of String, String()) From {
+        {"Categorias", {"IdCategoria", "Nombre"}},
+        {"Clientes", {"IdCliente", "Documento", "Nombre", "Apellido", "Telefono", "Email", "Direccion", "Activo"}},
+        {"DetalleVentas", {"IdDetalle", "IdVenta", "IdProducto", "Cantidad", "PrecioUnitario", "Subtotal"}},
+        {"Productos", {"IdProducto", "Codigo", "Descripcion", "Precio", "Stock", "StockMinimo", "Activo"}},
+        {"Temp", {"ID", "IdVenta", "IdProducto", "Descripcion", "Cantidad", "PrecioUnita", "Subtotal"}},
+        {"Ventas", {"IdVenta", "Fecha", "IdCliente", "Total", "FormaPago"}}
+    }
+
+    ' Verifica que el archivo sea una base válida para este programa.
+    ' No ejecuta consultas que puedan fallar: con .NET 8 + ACE, un error de OleDb
+    ' puede terminar en AccessViolationException, que no se puede atrapar y cierra la app.
+    ' Por eso primero mira la cabecera del archivo y después lee el esquema (tablas y columnas).
     Public Shared Function EsRespaldoValido(archivo As String) As Boolean
         Try
+            If Not EsArchivoAccess(archivo) Then Return False
+
             Using cn As New OleDbConnection($"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={archivo};Mode=Read;")
                 cn.Open()
 
-                Using cmdCat As New OleDbCommand("SELECT TOP 1 IdCategoria, Nombre FROM Categorias", cn)
-                    cmdCat.ExecuteReader().Close()
-                End Using
+                ' Una sola lectura del esquema: todas las columnas de todas las tablas
+                Dim columnas As DataTable = cn.GetOleDbSchemaTable(OleDbSchemaGuid.Columns, Nothing)
+                Dim existentes As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+                For Each fila As DataRow In columnas.Rows
+                    existentes.Add($"{fila("TABLE_NAME")}.{fila("COLUMN_NAME")}")
+                Next
 
-                Using cmdCli As New OleDbCommand("SELECT TOP 1 IdCliente, Documento, Nombre, Apellido, Telefono, Email, Direccion, Activo FROM Clientes", cn)
-                    cmdCli.ExecuteReader().Close()
-                End Using
-
-                Using cmdDet As New OleDbCommand("SELECT TOP 1 IdDetalle, IdVenta, IdProducto, Cantidad, PrecioUnitario, Subtotal FROM DetalleVentas", cn)
-                    cmdDet.ExecuteReader().Close()
-                End Using
-
-                Using cmdProd As New OleDbCommand("SELECT TOP 1 IdProducto, Codigo, Descripcion, Precio, Stock, StockMinimo, Activo FROM Productos", cn)
-                    cmdProd.ExecuteReader().Close()
-                End Using
-
-                Using cmdTemp As New OleDbCommand("SELECT TOP 1 ID, IdVentas, IdProducto, Descripcion, Cantidad, PrecioUnita, Subtotal FROM Temp", cn)
-                    cmdTemp.ExecuteReader().Close()
-                End Using
-
-                Using cmdVen As New OleDbCommand("SELECT TOP 1 IdVenta, Fecha, IdCliente, Total, FormaPago FROM Ventas", cn)
-                    cmdVen.ExecuteReader().Close()
-                End Using
+                For Each tabla In EstructuraEsperada
+                    For Each columna In tabla.Value
+                        If Not existentes.Contains($"{tabla.Key}.{columna}") Then Return False
+                    Next
+                Next
             End Using
             Return True
         Catch
             Return False
         End Try
+    End Function
+
+    ' Un .accdb empieza con la firma "Standard ACE DB" (y un .mdb con "Standard Jet DB").
+    ' Así evitamos pedirle a OleDb que abra algo que no es una base de Access.
+    Private Shared Function EsArchivoAccess(archivo As String) As Boolean
+        If Not IO.File.Exists(archivo) Then Return False
+        Dim cabecera(19) As Byte
+        Using fs As New IO.FileStream(archivo, IO.FileMode.Open, IO.FileAccess.Read, IO.FileShare.ReadWrite)
+            If fs.Read(cabecera, 0, cabecera.Length) < cabecera.Length Then Return False
+        End Using
+        Dim firma = Text.Encoding.ASCII.GetString(cabecera, 4, 15)
+        Return firma = "Standard ACE DB" OrElse firma = "Standard Jet DB"
     End Function
 
     ' Reemplaza la base actual por el respaldo. Antes guarda una copia de la
