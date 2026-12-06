@@ -25,6 +25,11 @@ Public Class frmClientes
         ConfigurarGrilla()
         MostrarClientes(datos.Listar())
         EstadoInicial()
+        If Me.MdiParent IsNot Nothing Then
+            Dim areaMdi = Me.MdiParent.ClientRectangle
+            Me.Left = Math.Max(0, (areaMdi.Width - Me.Width) \ 2)
+            Me.Top = Math.Max(0, (areaMdi.Height - Me.Height - 48) \ 2)
+        End If
     End Sub
 
     ' ===== CONTROL DE ESTADOS Y BOTONES =====

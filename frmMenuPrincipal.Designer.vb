@@ -80,43 +80,43 @@ Partial Class frmMenuPrincipal
         ' ProductosToolStripMenuItem
         ' 
         ProductosToolStripMenuItem.Name = "ProductosToolStripMenuItem"
-        ProductosToolStripMenuItem.Size = New Size(224, 26)
+        ProductosToolStripMenuItem.Size = New Size(216, 26)
         ProductosToolStripMenuItem.Text = "Productos"
         ' 
         ' ClientesToolStripMenuItem
         ' 
         ClientesToolStripMenuItem.Name = "ClientesToolStripMenuItem"
-        ClientesToolStripMenuItem.Size = New Size(224, 26)
+        ClientesToolStripMenuItem.Size = New Size(216, 26)
         ClientesToolStripMenuItem.Text = "Clientes"
         ' 
         ' VentasToolStripMenuItem
         ' 
         VentasToolStripMenuItem.Name = "VentasToolStripMenuItem"
-        VentasToolStripMenuItem.Size = New Size(224, 26)
+        VentasToolStripMenuItem.Size = New Size(216, 26)
         VentasToolStripMenuItem.Text = "Ventas"
         ' 
         ' CategoriasToolStripMenuItem
         ' 
         CategoriasToolStripMenuItem.Name = "CategoriasToolStripMenuItem"
-        CategoriasToolStripMenuItem.Size = New Size(224, 26)
+        CategoriasToolStripMenuItem.Size = New Size(216, 26)
         CategoriasToolStripMenuItem.Text = "Categorias"
         ' 
         ' ConsultaDeVentasToolStripMenuItem
         ' 
         ConsultaDeVentasToolStripMenuItem.Name = "ConsultaDeVentasToolStripMenuItem"
-        ConsultaDeVentasToolStripMenuItem.Size = New Size(224, 26)
+        ConsultaDeVentasToolStripMenuItem.Size = New Size(216, 26)
         ConsultaDeVentasToolStripMenuItem.Text = "Consulta de ventas"
         ' 
         ' RespaldarYRestaurarToolStripMenuItem
         ' 
         RespaldarYRestaurarToolStripMenuItem.Name = "RespaldarYRestaurarToolStripMenuItem"
-        RespaldarYRestaurarToolStripMenuItem.Size = New Size(224, 26)
+        RespaldarYRestaurarToolStripMenuItem.Size = New Size(216, 26)
         RespaldarYRestaurarToolStripMenuItem.Text = "Respaldar"
         ' 
         ' RestaurarToolStripMenuItem
         ' 
         RestaurarToolStripMenuItem.Name = "RestaurarToolStripMenuItem"
-        RestaurarToolStripMenuItem.Size = New Size(224, 26)
+        RestaurarToolStripMenuItem.Size = New Size(216, 26)
         RestaurarToolStripMenuItem.Text = "Restaurar"
         ' 
         ' StatusStrip
@@ -142,7 +142,7 @@ Partial Class frmMenuPrincipal
         ' 
         ' frmMenuPrincipal
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1137, 668)
         Controls.Add(MenuStrip)

@@ -52,90 +52,117 @@ Partial Class frmMailing
         Panel3.Controls.Add(btnCancelar)
         Panel3.Controls.Add(btnCerrar)
         Panel3.Dock = DockStyle.Bottom
-        Panel3.Location = New Point(0, 370)
+        Panel3.Location = New Point(0, 369)
         Panel3.Name = "Panel3"
-        Panel3.Size = New Size(622, 63)
+        Panel3.Size = New Size(710, 64)
         Panel3.TabIndex = 30
         ' 
         ' btnEnviar
         ' 
         btnEnviar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        btnEnviar.Location = New Point(12, 7)
+        btnEnviar.BackColor = Color.FromArgb(CByte(0), CByte(158), CByte(255))
+        btnEnviar.Cursor = Cursors.Hand
+        btnEnviar.FlatAppearance.BorderSize = 0
+        btnEnviar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(0), CByte(134), CByte(217))
+        btnEnviar.FlatStyle = FlatStyle.Flat
+        btnEnviar.Font = New Font("Segoe UI Semibold", 10.0F)
+        btnEnviar.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        btnEnviar.Location = New Point(262, 10)
         btnEnviar.Name = "btnEnviar"
         btnEnviar.Size = New Size(160, 44)
         btnEnviar.TabIndex = 5
         btnEnviar.Text = "&Enviar correo"
-        btnEnviar.UseVisualStyleBackColor = True
+        btnEnviar.UseVisualStyleBackColor = False
         ' 
         ' btnCancelar
         ' 
         btnCancelar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        btnCancelar.Location = New Point(178, 11)
+        btnCancelar.BackColor = Color.White
+        btnCancelar.Cursor = Cursors.Hand
+        btnCancelar.FlatAppearance.BorderColor = Color.FromArgb(CByte(208), CByte(213), CByte(221))
+        btnCancelar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(244), CByte(246), CByte(248))
+        btnCancelar.FlatStyle = FlatStyle.Flat
+        btnCancelar.Font = New Font("Segoe UI Semibold", 10.0F)
+        btnCancelar.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        btnCancelar.Location = New Point(430, 14)
         btnCancelar.Name = "btnCancelar"
         btnCancelar.Size = New Size(120, 36)
-        btnCancelar.TabIndex = 9
+        btnCancelar.TabIndex = 6
         btnCancelar.Text = "&Cancelar"
-        btnCancelar.UseVisualStyleBackColor = True
+        btnCancelar.UseVisualStyleBackColor = False
         ' 
         ' btnCerrar
         ' 
         btnCerrar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        btnCerrar.Location = New Point(490, 11)
+        btnCerrar.BackColor = Color.White
+        btnCerrar.Cursor = Cursors.Hand
+        btnCerrar.FlatAppearance.BorderColor = Color.FromArgb(CByte(208), CByte(213), CByte(221))
+        btnCerrar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(244), CByte(246), CByte(248))
+        btnCerrar.FlatStyle = FlatStyle.Flat
+        btnCerrar.Font = New Font("Segoe UI Semibold", 10.0F)
+        btnCerrar.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        btnCerrar.Location = New Point(574, 14)
         btnCerrar.Name = "btnCerrar"
         btnCerrar.Size = New Size(120, 36)
-        btnCerrar.TabIndex = 11
+        btnCerrar.TabIndex = 7
         btnCerrar.Text = "&Cerrar"
-        btnCerrar.UseVisualStyleBackColor = True
+        btnCerrar.UseVisualStyleBackColor = False
         ' 
         ' Label4
         ' 
         Label4.AutoSize = True
         Label4.BackColor = Color.Transparent
-        Label4.Font = New Font("Segoe UI", 16F)
+        Label4.Font = New Font("Segoe UI Semibold", 16.0F)
         Label4.ForeColor = Color.White
-        Label4.Location = New Point(12, 9)
+        Label4.Location = New Point(16, 14)
         Label4.Name = "Label4"
-        Label4.Size = New Size(107, 37)
+        Label4.Size = New Size(109, 37)
         Label4.TabIndex = 0
         Label4.Text = "Mailing"
         ' 
         ' Panel1
         ' 
-        Panel1.BackColor = Color.Black
+        Panel1.BackColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
         Panel1.Controls.Add(Label4)
         Panel1.Controls.Add(Panel2)
         Panel1.Dock = DockStyle.Top
         Panel1.Location = New Point(0, 0)
         Panel1.Name = "Panel1"
-        Panel1.Size = New Size(622, 56)
+        Panel1.Size = New Size(710, 56)
         Panel1.TabIndex = 28
         ' 
         ' Panel2
         ' 
-        Panel2.BackColor = Color.FromArgb(CByte(0), CByte(192), CByte(192))
+        Panel2.BackColor = Color.FromArgb(CByte(0), CByte(158), CByte(255))
         Panel2.Dock = DockStyle.Bottom
-        Panel2.ForeColor = SystemColors.ActiveCaption
         Panel2.Location = New Point(0, 53)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(622, 3)
+        Panel2.Size = New Size(710, 3)
         Panel2.TabIndex = 29
         ' 
         ' btnCargarOtro
         ' 
-        btnCargarOtro.Location = New Point(496, 258)
+        btnCargarOtro.BackColor = Color.White
+        btnCargarOtro.Cursor = Cursors.Hand
+        btnCargarOtro.FlatAppearance.BorderColor = Color.FromArgb(CByte(208), CByte(213), CByte(221))
+        btnCargarOtro.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(244), CByte(246), CByte(248))
+        btnCargarOtro.FlatStyle = FlatStyle.Flat
+        btnCargarOtro.Font = New Font("Segoe UI Semibold", 10.0F)
+        btnCargarOtro.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        btnCargarOtro.Location = New Point(592, 304)
         btnCargarOtro.Name = "btnCargarOtro"
         btnCargarOtro.Size = New Size(120, 36)
-        btnCargarOtro.TabIndex = 27
-        btnCargarOtro.Text = "Elegir otro"
-        btnCargarOtro.UseVisualStyleBackColor = True
+        btnCargarOtro.TabIndex = 4
+        btnCargarOtro.Text = "Elegir &otro"
+        btnCargarOtro.UseVisualStyleBackColor = False
         btnCargarOtro.Visible = False
         ' 
         ' lblInfoAuto
         ' 
         lblInfoAuto.AutoSize = True
-        lblInfoAuto.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblInfoAuto.Font = New Font("Segoe UI", 9.0F)
         lblInfoAuto.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
-        lblInfoAuto.Location = New Point(8, 301)
+        lblInfoAuto.Location = New Point(12, 341)
         lblInfoAuto.Name = "lblInfoAuto"
         lblInfoAuto.Size = New Size(336, 20)
         lblInfoAuto.TabIndex = 26
@@ -144,95 +171,121 @@ Partial Class frmMailing
         ' 
         ' lblEstado
         ' 
-        lblEstado.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         lblEstado.AutoSize = True
-        lblEstado.Font = New Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        lblEstado.Location = New Point(8, 321)
+        lblEstado.Font = New Font("Segoe UI", 9.0F)
+        lblEstado.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
+        lblEstado.Location = New Point(16, 376)
         lblEstado.Name = "lblEstado"
-        lblEstado.Size = New Size(257, 31)
+        lblEstado.Size = New Size(166, 20)
         lblEstado.TabIndex = 25
         lblEstado.Text = "Esperando para enviar..."
         ' 
         ' Label3
         ' 
         Label3.AutoSize = True
-        Label3.Font = New Font("Segoe UI", 12F)
-        Label3.Location = New Point(12, 144)
+        Label3.Font = New Font("Segoe UI", 10.0F)
+        Label3.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
+        Label3.Location = New Point(16, 156)
         Label3.Name = "Label3"
-        Label3.Size = New Size(214, 28)
+        Label3.Size = New Size(158, 23)
         Label3.TabIndex = 24
-        Label3.Text = "MENSAJE DE OFERTAS:"
+        Label3.Text = "Mensaje de ofertas:"
         ' 
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 12F)
-        Label1.Location = New Point(81, 77)
+        Label1.Font = New Font("Segoe UI", 10.0F)
+        Label1.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
+        Label1.Location = New Point(16, 76)
         Label1.Name = "Label1"
-        Label1.Size = New Size(141, 28)
+        Label1.Size = New Size(112, 23)
         Label1.TabIndex = 22
-        Label1.Text = "PARA (Cliente):"
+        Label1.Text = "Para (cliente):"
         ' 
         ' ofdPdf
         ' 
-        ofdPdf.FileName = "OpenFileDialog1"
+        ofdPdf.Filter = "Archivos PDF|*.pdf"
+        ofdPdf.Title = "Seleccionar catálogo PDF"
         ' 
         ' Label2
         ' 
         Label2.AutoSize = True
-        Label2.Font = New Font("Segoe UI", 12F)
-        Label2.Location = New Point(129, 111)
+        Label2.Font = New Font("Segoe UI", 10.0F)
+        Label2.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
+        Label2.Location = New Point(16, 116)
         Label2.Name = "Label2"
-        Label2.Size = New Size(93, 28)
+        Label2.Size = New Size(68, 23)
         Label2.TabIndex = 23
-        Label2.Text = "ASUNTO:"
+        Label2.Text = "Asunto:"
         ' 
         ' txtAdjunto
         ' 
-        txtAdjunto.Location = New Point(8, 263)
+        txtAdjunto.BackColor = Color.White
+        txtAdjunto.Font = New Font("Segoe UI", 10.0F)
+        txtAdjunto.ForeColor = Color.FromArgb(CByte(90), CByte(90), CByte(102))
+        txtAdjunto.Location = New Point(12, 308)
         txtAdjunto.Name = "txtAdjunto"
         txtAdjunto.ReadOnly = True
-        txtAdjunto.Size = New Size(316, 27)
+        txtAdjunto.Size = New Size(440, 30)
         txtAdjunto.TabIndex = 21
+        txtAdjunto.TabStop = False
         txtAdjunto.Text = "Ningún archivo adjunto..."
         ' 
         ' btnAdjuntar
         ' 
-        btnAdjuntar.Location = New Point(330, 254)
+        btnAdjuntar.BackColor = Color.White
+        btnAdjuntar.Cursor = Cursors.Hand
+        btnAdjuntar.FlatAppearance.BorderColor = Color.FromArgb(CByte(208), CByte(213), CByte(221))
+        btnAdjuntar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(244), CByte(246), CByte(248))
+        btnAdjuntar.FlatStyle = FlatStyle.Flat
+        btnAdjuntar.Font = New Font("Segoe UI Semibold", 10.0F)
+        btnAdjuntar.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        btnAdjuntar.Location = New Point(464, 304)
         btnAdjuntar.Name = "btnAdjuntar"
-        btnAdjuntar.Size = New Size(160, 44)
-        btnAdjuntar.TabIndex = 20
-        btnAdjuntar.Text = "Adjuntar PDF"
-        btnAdjuntar.UseVisualStyleBackColor = True
+        btnAdjuntar.Size = New Size(120, 36)
+        btnAdjuntar.TabIndex = 3
+        btnAdjuntar.Text = "&Adjuntar PDF"
+        btnAdjuntar.UseVisualStyleBackColor = False
         ' 
         ' txtCuerpo
         ' 
-        txtCuerpo.Location = New Point(228, 148)
+        txtCuerpo.Font = New Font("Segoe UI", 10.0F)
+        txtCuerpo.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        txtCuerpo.Location = New Point(154, 153)
         txtCuerpo.Multiline = True
         txtCuerpo.Name = "txtCuerpo"
-        txtCuerpo.Size = New Size(345, 94)
-        txtCuerpo.TabIndex = 19
+        txtCuerpo.ScrollBars = ScrollBars.Vertical
+        txtCuerpo.Size = New Size(544, 136)
+        txtCuerpo.TabIndex = 2
         ' 
         ' txtAsunto
         ' 
-        txtAsunto.Location = New Point(228, 115)
+        txtAsunto.Font = New Font("Segoe UI", 10.0F)
+        txtAsunto.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
+        txtAsunto.Location = New Point(154, 113)
+        txtAsunto.MaxLength = 120
         txtAsunto.Name = "txtAsunto"
-        txtAsunto.Size = New Size(345, 27)
-        txtAsunto.TabIndex = 18
+        txtAsunto.PlaceholderText = "Ej.: Ofertas de la semana"
+        txtAsunto.Size = New Size(544, 30)
+        txtAsunto.TabIndex = 1
         ' 
         ' cmbClientes
         ' 
+        cmbClientes.Font = New Font("Segoe UI", 10.0F)
+        cmbClientes.ForeColor = Color.FromArgb(CByte(8), CByte(8), CByte(14))
         cmbClientes.FormattingEnabled = True
-        cmbClientes.Location = New Point(228, 81)
+        cmbClientes.Location = New Point(154, 73)
         cmbClientes.Name = "cmbClientes"
-        cmbClientes.Size = New Size(345, 28)
-        cmbClientes.TabIndex = 17
+        cmbClientes.Size = New Size(544, 31)
+        cmbClientes.TabIndex = 0
         ' 
         ' frmMailing
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(622, 433)
+        AcceptButton = btnEnviar
+        AutoScaleMode = AutoScaleMode.None
+        BackColor = Color.FromArgb(CByte(244), CByte(246), CByte(248))
+        CancelButton = btnCerrar
+        ClientSize = New Size(710, 433)
         Controls.Add(Panel1)
         Controls.Add(btnCargarOtro)
         Controls.Add(lblInfoAuto)
@@ -246,11 +299,12 @@ Partial Class frmMailing
         Controls.Add(txtAsunto)
         Controls.Add(cmbClientes)
         Controls.Add(Panel3)
+        Font = New Font("Segoe UI", 10.0F)
         FormBorderStyle = FormBorderStyle.FixedSingle
         MaximizeBox = False
         Name = "frmMailing"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "frmMailing"
+        Text = "Puntocom · Mailing"
         Panel3.ResumeLayout(False)
         Panel1.ResumeLayout(False)
         Panel1.PerformLayout()
