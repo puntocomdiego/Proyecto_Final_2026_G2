@@ -55,6 +55,7 @@ Partial Class frmConsultaVentas
         dgvConsulta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvConsulta.Location = New Point(12, 198)
         dgvConsulta.Name = "dgvConsulta"
+        dgvConsulta.ScrollBars = ScrollBars.Vertical
         dgvConsulta.Size = New Size(600, 249)
         dgvConsulta.TabIndex = 0
         ' 

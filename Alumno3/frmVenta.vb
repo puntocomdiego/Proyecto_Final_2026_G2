@@ -67,7 +67,7 @@ Public Class frmVenta
 
                 Dim sql As String = "SELECT IdCliente, Apellido, Nombre " &
                                     "FROM Clientes " &
-                                    "ORDER BY Apellido DESC;"
+                                    "ORDER BY Apellido ASC;"
 
 
                 Dim da As New OleDb.OleDbDataAdapter(sql, CadenaConexion)
@@ -115,7 +115,7 @@ Public Class frmVenta
             Using cn As New OleDbConnection(CadenaConexion)
                 cn.Open()
 
-                Dim sql As String = "SELECT IdCategoria ,Nombre FROM Categorias ; "
+                Dim sql As String = "SELECT IdCategoria ,Nombre FROM Categorias ORDER BY Nombre ASC; "
 
                 Dim da As New OleDb.OleDbDataAdapter(sql, CadenaConexion)
                 Dim dt As New DataTable
@@ -344,6 +344,22 @@ Public Class frmVenta
         End Try
     End Function
 
+    Private Sub NuevaVenta()
+
+        cboCliente.SelectedIndex = 0
+        cboCliente.Enabled = True
+        cboCategoria.SelectedIndex = 0
+        txtCantidad.Text = ""
+
+        cboCliente.Focus()
+
+        LimpiarMetodoPago()
+        lblTotal.Text = "$0,00"
+        temporal.Limpiar()
+        MostrarCompras(temporal.Listar)
+
+    End Sub
+
     '== CONTROLES ==
     Private Sub cboCliente_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboCliente.SelectedIndexChanged
 
@@ -544,7 +560,7 @@ Public Class frmVenta
                         MessageBox.Show("Venta confirmada con éxito.")
 
 
-                        btnNuevo.PerformClick()
+                        NuevaVenta()
 
 
                     Catch ex As Exception
@@ -586,16 +602,20 @@ Public Class frmVenta
 
     Private Sub btnNuevo_Click(sender As Object, e As EventArgs) Handles btnNuevo.Click
 
-        cboCliente.SelectedIndex = 0
-        cboCliente.Enabled = True
-        cboCategoria.SelectedIndex = 0
-        txtCantidad.Text = ""
+        Dim respuesta As DialogResult
 
-        LimpiarMetodoPago()
-        lblTotal.Text = "$0,00"
-        temporal.Limpiar()
-        MostrarCompras(temporal.Listar)
+        respuesta = MessageBox.Show("¿Estás seguro que deseas registrar una nueva venta?", "Confirmar Nueva Venta", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
 
+        If respuesta = DialogResult.Yes Then
+
+            NuevaVenta()
+
+        Else
+
+            cboCategoria.SelectedIndex = 0
+            cboCategoria.Focus()
+
+        End If
 
     End Sub
 
@@ -667,7 +687,7 @@ Public Class frmVenta
             If respuesta = DialogResult.Yes Then
                 bcerrar = True
 
-                btnNuevo_Click(sender, e)
+                NuevaVenta()
 
                 Me.Close()
             Else
@@ -700,7 +720,7 @@ Public Class frmVenta
 
             Else
 
-                btnNuevo_Click(sender, e)
+                NuevaVenta()
 
             End If
 
