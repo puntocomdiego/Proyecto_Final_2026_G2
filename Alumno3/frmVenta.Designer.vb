@@ -22,6 +22,7 @@ Partial Class frmVenta
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmVenta))
         btnConfirmar = New Button()
         Label1 = New Label()
         cboCliente = New ComboBox()
@@ -204,7 +205,7 @@ Partial Class frmVenta
         lblTotal.Name = "lblTotal"
         lblTotal.Size = New Size(181, 32)
         lblTotal.TabIndex = 17
-        lblTotal.Text = "$ 00.0"
+        lblTotal.Text = "$ 0,00"
         lblTotal.TextAlign = ContentAlignment.MiddleCenter
         ' 
         ' Label5
@@ -314,6 +315,7 @@ Partial Class frmVenta
         dgvTemp.RowHeadersVisible = False
         dgvTemp.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
         dgvTemp.RowTemplate.Height = 32
+        dgvTemp.ScrollBars = ScrollBars.Vertical
         dgvTemp.SelectionMode = DataGridViewSelectionMode.FullRowSelect
         dgvTemp.Size = New Size(561, 305)
         dgvTemp.TabIndex = 16
@@ -407,6 +409,7 @@ Partial Class frmVenta
         Controls.Add(GroupBox3)
         Font = New Font("Segoe UI", 10F)
         FormBorderStyle = FormBorderStyle.FixedSingle
+        Icon = CType(resources.GetObject("$this.Icon"), Icon)
         MaximizeBox = False
         Name = "frmVenta"
         StartPosition = FormStartPosition.CenterScreen

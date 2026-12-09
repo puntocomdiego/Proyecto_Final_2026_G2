@@ -36,7 +36,6 @@ Public Class frmConsultaVentas
         '= CARGA DE DATOS ==
 
         CargarClientes()
-        'dgvBase(New DataTable())
         btnNuevo_Click(sender, e)
 
     End Sub
